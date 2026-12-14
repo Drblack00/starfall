@@ -1,0 +1,86 @@
+390 x 844, DPR 1, Ultra, ANGLE SwiftShader
+main = d1b966c, Orbital Dynamics = a11e5a6
+
+30 warmup, 90 measured
+main.html {
+  workMs: { median: 1, p95: 3.8, max: 6.9 },
+  rafMs: { median: 83.3, p95: 116.7, max: 150 },
+  samples: 90,
+  freeParts: 83,
+  graphics: {
+    mode: 'webgl2',
+    preset: 'ultra',
+    resolution: 1.5,
+    draws: 11,
+    instances: 242,
+    backgroundWidth: 585,
+    combatWidth: 585,
+    playerWidth: 178,
+    nativePlayer: true,
+    ship: 'vanguard',
+    geometryDetail: 'source',
+    submittedTriangles: 45986
+  }
+}
+index.html {
+  workMs: { median: 0.9, p95: 5.7, max: 7.1 },
+  rafMs: { median: 66.8, p95: 166.6, max: 183.3 },
+  samples: 90,
+  freeParts: 83,
+  graphics: {
+    mode: 'webgl2',
+    preset: 'ultra',
+    resolution: 1,
+    draws: 10,
+    instances: 236,
+    backgroundWidth: 390,
+    combatWidth: 390,
+    playerWidth: 119,
+    nativePlayer: true,
+    ship: 'vanguard',
+    geometryDetail: 'source',
+    submittedTriangles: 45692
+  }
+}
+
+120 warmup, 600 measured
+index.html {
+  workMs: { median: 0.7, p95: 3.2, max: 35.4 },
+  rafMs: { median: 66.6, p95: 83.4, max: 133.4 },
+  samples: 600,
+  freeParts: 96,
+  graphics: {
+    mode: 'webgl2',
+    preset: 'ultra',
+    resolution: 1,
+    draws: 11,
+    instances: 265,
+    backgroundWidth: 390,
+    combatWidth: 390,
+    playerWidth: 119,
+    nativePlayer: true,
+    ship: 'vanguard',
+    geometryDetail: 'source',
+    submittedTriangles: 45750
+  }
+}
+main.html {
+  workMs: { median: 0.8, p95: 3, max: 12.3 },
+  rafMs: { median: 83.3, p95: 116.6, max: 183.3 },
+  samples: 600,
+  freeParts: 96,
+  graphics: {
+    mode: 'webgl2',
+    preset: 'ultra',
+    resolution: 1.5,
+    draws: 12,
+    instances: 272,
+    backgroundWidth: 585,
+    combatWidth: 585,
+    playerWidth: 178,
+    nativePlayer: true,
+    ship: 'vanguard',
+    geometryDetail: 'source',
+    submittedTriangles: 46286
+  }
+}
