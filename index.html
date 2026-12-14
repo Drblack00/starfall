@@ -8056,6 +8056,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         for (i = 0; i < G.popups.length; i++) {
           var pp = G.popups[i];
+          if (pp.text === "CHARGED" && G.player.charge < 1) continue;
           ctx.globalAlpha = Math.max(0, 1 - pp.t / 0.9);
           ctx.font = pp.big ? "900 26px Orbitron, monospace" : (pp.small ? "700 10px Orbitron, monospace" : "700 14px Orbitron, monospace");
           ctx.fillStyle = pp.color;
@@ -10058,7 +10059,8 @@ void main(){
             attached(g,body,0,-7-lift*4,9+lift*7,"cube",scale*3,scale*6,scale*1.3,yaw,pitch+lift*.8,roll,"#72dfff",engine,.72*lift);
           }
           var anchors=rig.hull.engines,layout=model==="vanguard"?NITRO_ENGINES:(ENGINE_LAYOUTS[(SHIP_ART[model]||SHIP_ART.vanguard).pods]||ENGINE_LAYOUTS.twin);
-          var drive=pose?pose.throttle:1,jump=pose?G.warpW||0:0;
+          // Zoom, thrust and projected stars share the continuous tunnel envelope.
+          var drive=pose?pose.throttle:1,jump=pose?VisualFX.transit.strength:0;
           for(var j=0;j<(anchors?anchors.length:layout.length);j++){
             var ex=anchors?anchors[j][0]:layout[j],ey=anchors?anchors[j][1]:model==="vanguard"?-24:-19,ez=anchors?anchors[j][2]:4;
             var flicker=REDUCED?1:1+Math.sin(time*13+j)*.045+Math.sin(time*27-j)*.024;
@@ -10379,7 +10381,7 @@ void main(){
         function nativePlayerView(){
           // The opaque battle surface avoids compositing a full-screen transparent GL layer.
           // It uses the same GPU class, craft function and cached rig as the transparent inspector.
-          var g=renderer;if(!g)return null;g.isPreview=false;g.zoom=1-(G.warpW||0)*.045;g.cropWidth=g.cropHeight=g.offsetX=g.offsetY=0;
+          var g=renderer;if(!g)return null;g.isPreview=false;g.zoom=1-VisualFX.transit.strength*.045;g.cropWidth=g.cropHeight=g.offsetX=g.offsetY=0;
           if(g.flightRevision!==metrics.revision){warm(g);g.flightRevision=metrics.revision;}return g;
         }
         var qualityScale=1,frameStart=0,qualityMs=0,qualityFrames=0,qualityStable=0,presentedAt=0,presentedGap=0;
@@ -10659,7 +10661,9 @@ void main(){
         if(G.popups.length){
           ctx.strokeStyle="rgba(1,8,18,.82)";ctx.lineWidth=3;ctx.lineJoin="round";
           for(var i=0;i<G.popups.length;i++){
-            var p=G.popups[i];ctx.globalAlpha=Math.max(0,1-p.t/.9);ctx.fillStyle=p.color;
+            var p=G.popups[i];
+            if(p.text==="CHARGED"&&G.player.charge<1)continue;
+            ctx.globalAlpha=Math.max(0,1-p.t/.9);ctx.fillStyle=p.color;
             ctx.font=p.big?"900 20px Rajdhani,sans-serif":p.small?"700 10px Rajdhani,sans-serif":"700 13px Rajdhani,sans-serif";
             var margin=Math.min(132,p.text.length*(p.big?6:4)),x=clamp(p.x,margin,W-margin);
             ctx.strokeText(p.text,x,p.y);ctx.fillText(p.text,x,p.y);

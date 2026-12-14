@@ -55,6 +55,9 @@ module.exports = async function verifyJumpDynamics(browser, source) {
         check(G.waveState === "warp" && G.resultsShown, "Results and jump sequence");
         render();
         check(hull.count === 0, "Wreck persists into the jump");
+        const jets = gpu.batches.exhaust.records;
+        const plume = () => Math.hypot(jets[4], jets[5], jets[6]);
+        const startLength = plume();
         let previous = 0;
         for (let i = 0; i < 200 && G.waveState === "warp"; i++) {
           update(1 / 60);
@@ -62,6 +65,11 @@ module.exports = async function verifyJumpDynamics(browser, source) {
           if (G.waveState !== "warp") break;
           check(transit.distance >= previous, "Flight reverses as the tunnel decelerates");
           previous = transit.distance;
+          if (G.warpP >= .21 && G.warpP <= .23) {
+            render();
+            check(Math.abs(1 - gpu.zoom - .045 * transit.strength) < 1e-6, "Camera lags warp ignition");
+            if (!reduced) check(plume() > startLength * 1.5, "Engine thrust dips at warp ignition");
+          }
           if (i === 90) {
             render();
             check(tunnel() === (reduced ? 0 : 1), "Wrong mid-flight tunnel strength");

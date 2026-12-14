@@ -98,6 +98,19 @@ module.exports = async function verifyFlight(browser, source) {
       check(orb.source.count===6&&orb.count===1&&G.ebullets[0].r===6,"Projectile profile or radius");
       check(!created&&storage===arrivals.records,"Flight replaced prewarmed graphics resources");
       check(gl.getError()===gl.NO_ERROR,"Flight GL error");
+      // A release replaces its full-charge cue even if both popups are still alive.
+      const labels=[],draw=ctx.fillText;
+      ctx.fillText=function(text,...args){labels.push(text);return draw.call(this,text,...args)};
+      p.charge=1;
+      addPopup(p.x,p.y-48,"CHARGED","#ff5d3d",true);
+      render();
+      check(labels.includes("CHARGED"),"Full-charge cue missing");
+      labels.length=0;
+      fireCharged(p.charge);
+      p.charge=0;
+      render();
+      ctx.fillText=draw;
+      check(!labels.includes("CHARGED")&&labels.includes("CHARGE SHOT"),"Stale charge cue after firing");
       spawnBoss();render();
       check(rect("#boss-card").top>rect("#bossbar").bottom&&!document.getElementById("banner").classList.contains("show"),"Duplicate boss warning");
       skipBossIntro();
