@@ -474,6 +474,9 @@ console.log(
   await require("./webgl.cjs")(b, p, src);
   await require("./factions.cjs")(p);
   await require("./orbital.cjs")(b, shippingSource);
+  await require("./flight-dynamics.cjs")(b, shippingSource);
+  await require("./jump-dynamics.cjs")(b, shippingSource);
+  await require("./score.cjs")(b, shippingSource);
   await require("./pbr.cjs")(b);
   await require("./exhaust.cjs")(b);
   await require("./presentation.cjs")(b);

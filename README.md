@@ -4,6 +4,29 @@ STARFALL is an original space shooter by Drblack Ventures: five skies, five boss
 
 **Play:** https://starfall-xr9e.onrender.com
 
+## Orbital Dynamics (build 3D-12)
+
+[Watch the gameplay capture](docs/orbital-dynamics/flight.mp4) or
+[review the screenshots and test results](docs/orbital-dynamics/README.md).
+
+Fly the existing five-wave campaign with new motion and lighting on the shared
+3D fleet. Actual changes in velocity drive pitch, roll, braking jets and throttle.
+The player ship and drones respond at different rates. Aiming, enemy contact and
+shots still use the original playfield coordinates.
+
+Incoming enemies form distant three-ship groups. Each ship breaks off toward
+its own scheduled position before entering combat. Look for the Charger's
+warning blink and the gold armor on elite enemies. Defeating a flagship sends
+fragments spinning through the blast wave, then the hyperdrive opens onto the
+next sector. Reduced motion keeps the attack cues while suppressing the dives,
+rapid effects and tunnel.
+
+The new stereo score changes as combat intensifies, softens on pause and clears
+space for the jump. All audio, meshes, surface maps and fonts are in `index.html`.
+Keep the existing `assets/` folder beside it for the app icon. Serve the folder
+with `python3 -m http.server 8765 --bind 127.0.0.1` and open
+[the local game](http://127.0.0.1:8765/) in a WebGL-capable browser.
+
 ## Unified Orbital menus
 
 Hangar, Blasters, Drones, Appearance, Engineering, Pilots, Settings, Campaign and
@@ -86,7 +109,8 @@ model-network requests or build step.
 - Linear-light GGX shading, authored normal/ORM maps, prefiltered RGBM reflection
   lighting and ACES tone mapping replace the flat craft-shading path.
 - **Ultra 3D** is the initial quality preset for this graphics revision. It adds
-  1.5× supersampling; HD Cinematic and Smooth remain available in Settings.
+  up to 1.5× supersampling and scales the extra samples back under load.
+  HD Cinematic and Smooth remain available in Settings.
   All three presets retain physical craft materials. Ultra submits full source
   geometry; HD/Smooth can use prewarmed versions of the same faction models for
   small gameplay objects. Inspection and playable ships retain full detail.
